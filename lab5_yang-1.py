@@ -14,10 +14,22 @@ with open(filename) as f:
 
     dates = []
     unemployment_rates = []
-    
+
     for row in reader:
-        dates.append(row[0])
-        unemployment_rates.append(row[1])
+        current_date = datetime.strptime(row[0], '%Y-%m-%d')
+        unemployment_rate = float(row[1])
+        
+        dates.append(current_date)
+        unemployment_rates.append(unemployment_rate)
 
     print(dates)
     print(unemployment_rates)
+
+fig = plt.figure(dpi=128, figsize=(8, 5))
+
+plt.plot(dates, unemployment_rates, c='blue')
+plt.title("Ohio Unemployment (Month): 1976 - 2022", fontsize=20)
+plt.xlabel("Date", fontsize=16)
+plt.ylabel("Unemp Rate", fontsize=16)
+plt.tick_params(axis='both', which='major', labelsize=12)
+plt.show()
