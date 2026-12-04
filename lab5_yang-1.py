@@ -1,9 +1,18 @@
+"""
+Program: Lab 5 - Ohio Unemployment Data
+Author: Xinyi
+Purpose: Read Ohio unemployment data from a
+        CSV file and create a line chart.
+Starter Code: None
+Date: December 4, 2026
+"""
+
 import csv
 from matplotlib import pyplot as plt
 from datetime import datetime
 
+#Open and read a CSV file
 filename = 'OHUR.csv'
-
 with open(filename) as f:
     reader = csv.reader(f)
     header_row = next(reader)
@@ -14,7 +23,7 @@ with open(filename) as f:
         elif column_header == 'OHUR':
             unemployment_index = index
         
-
+    #Acquire and process data
     dates, unemployment_rates = [], []
 
     for row in reader:
@@ -27,6 +36,7 @@ with open(filename) as f:
             dates.append(current_date)
             unemployment_rates.append(unemployment_rate)
 
+#Create charts and apply formatting
 fig = plt.figure(dpi=128, figsize=(8, 5))
 
 plt.plot(dates, unemployment_rates, c='blue')
@@ -36,5 +46,6 @@ fig.autofmt_xdate()
 plt.ylabel("Unemp Rate", fontsize=16)
 plt.tick_params(axis='both', which='major', labelsize=12)
 
+#Save and display the chart
 plt.savefig('ohio_unemployment.png')
 plt.show()
